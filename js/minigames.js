@@ -1,7 +1,7 @@
 ﻿(()=>{'use strict';
 const el=id=>document.getElementById(id),canvas=el('miniCanvas'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
 const art='assets/sprites/';const sprites={};for(const f of ['nastya_frente.png','nastya_barra.png','nastya_anim_2.png','nastya_sentada.png','nastya_deitada.png','arseniy_anim_1.png','arseniy_anim_3.png','arseniy_anim_4.png','arseniy_anim_5.png','cao_1.png','cao_3.png','cao_5.png','cao_dormir.png']){const im=new Image();im.src=art+f;sprites[f]=im}
-const names=['Равновесие','Выносливость','Координация'];const BALANCE_TARGET=30,BALANCE_ZONE=.25,RESIST_TARGET=24,RESIST_RELEASE=.9,COORD_LENGTHS=[9,12,15];const hints=['Жми влево и вправо. Держи метку в центре.','Держи кнопку. Отпусти в красной зоне.','Запомни и повтори.'];let completed=new Set();try{completed=new Set(JSON.parse(localStorage.getItem('nastya-minigames-v1')||'[]'))}catch{}
+const names=['Равновесие','Выносливость','Координация'];const BALANCE_TARGET=30,BALANCE_ZONE=.25,RESIST_TARGET=24,RESIST_RELEASE=.9,COORD_LENGTHS=[9,12,15];const hints=['Жми влево и вправо. Держи метку в центре.','Держи кнопку. Отпусти в красной зоне.','Запомни и повтори.'];let completed=new Set();try{completed=new Set(JSON.parse(localStorage.getItem('nastya-minigames-v2')||'[]'))}catch{}
 const st={active:false,paused:false,id:0,phase:'',onComplete:null,countdown:3,elapsed:0,x:0,v:0,wind:0,windTimer:0,inside:0,outside:0,n:0,hold:false,holdPointer:null,holdSeconds:0,failBlock:0,message:'',messageTimer:0,round:0,sequence:[],inputPos:0,misses:0,slow:false,watchPos:0,watchLeft:0,watchGap:false,lit:-1,dogJump:0};
 function count(){return completed.size}function isDone(id){return completed.has(id)}function nextIndex(){for(let i=0;i<3;i++)if(!completed.has(i))return i;return -1}function active(){return st.active}
 let menuChoose=null,menuClose=null;
@@ -13,7 +13,7 @@ function start(id,onComplete){if(id<0||id>2||completed.has(id)||st.active)return
 function randWind(){return(Math.random()*1.2-.6)}function startRound(){if(st.id!==2)return;st.phase='watch';st.watchPos=0;st.watchGap=false;st.lit=-1;st.watchLeft=.35;setCallout('Смотри…');el('miniRound').textContent='Раунд '+(st.round+1)+' из 3'}
 function setCallout(s,alert=false){el('miniCallout').textContent=s;el('miniCallout').classList.toggle('alert',alert)}
 function beginPlay(){st.phase='playing';if(st.id===2)startRound();else setCallout(st.id===0?'Держи метку в центре':'Держись!')}
-function success(){st.phase='success';st.hold=false;st.holdPointer=null;completed.add(st.id);try{localStorage.setItem('nastya-minigames-v1',JSON.stringify([...completed]))}catch{};el('miniSuccess').classList.remove('hide');el('miniSuccessText').textContent='Пройдено!';el('miniContinue').focus?.();setCallout('')}
+function success(){st.phase='success';st.hold=false;st.holdPointer=null;completed.add(st.id);try{localStorage.setItem('nastya-minigames-v2',JSON.stringify([...completed]))}catch{};el('miniSuccess').classList.remove('hide');el('miniSuccessText').textContent='Пройдено!';el('miniContinue').focus?.();setCallout('')}
 function close(){const cb=st.onComplete;st.active=false;st.hold=false;st.holdPointer=null;st.onComplete=null;el('miniGame').classList.add('hide');el('controls').classList.remove('hide');el('miniControls').classList.add('hide');if(cb)cb(st.id)}
 el('miniContinue').addEventListener('click',close);
 function addBalanceImpulse(dir){if(!st.active||st.id!==0||st.phase!=='playing'||st.paused)return;st.v+=dir*.35}
@@ -42,6 +42,7 @@ if(st.id===2){sprite('arseniy_anim_5.png',9,210,35,62);sprite('nastya_anim_2.png
 }
 window.MiniGames={start,update,render,isActive:active,isDone,count,nextIndex,keyDown,keyUp,setPaused,openMenu};
 })();
+
 
 
 
