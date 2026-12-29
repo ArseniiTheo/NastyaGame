@@ -2,7 +2,7 @@
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false}),W=192,H=320,T=16;ctx.imageSmoothingEnabled=false;
 const root='assets/sprites/',roomRoot=root+'Quartos/',images={};for(const f of ['nastya_frente.png','nastya_costas.png','nastya_perfil_a.png','cao_1.png','cao_2.png','cao_3.png','cao_dormir.png','arseniy_frente.png','retrato_nastya.png','retrato_arseniy.png']){const im=new Image();im.src=root+f;images[f]=im}
 for(const m of GAME_MAPS){const im=new Image();im.src=roomRoot+m.background;m.image=im;m.grid=m.grid.map(r=>Array.from(r))}
-const el=id=>document.getElementById(id),keys=new Set();let scene='title',room=0,player={x:104,y:232,face:'down'},dog={x:88,y:120},dialogQueue=[],dialogNow=null,dialogDone=null,dialogText='',dialogShown=0,dialogClock=0,clockSeen=false,forestBits=new Set(),stonesOpen=false,stoneStep=0,noticeTimer=0,last=0,anim=0,paused=false,hasMetArseniy=false,forestEvent=null,choiceOpen=false,level3={phase:0,bottles:[],hits:0,barsChecked:[],trueBar:null,dogChoice:null,announced:[],complete:false,shake:0,weightCooldown:0,weights:[{x:128,y:136,dir:-1,speed:48},{x:48,y:168,dir:1,speed:55},{x:144,y:200,dir:-1,speed:40}]},saveKey='nastya-last-pullup-v2',l3Key='nastya-level3-checkpoint-v1';
+const el=id=>document.getElementById(id),keys=new Set();let scene='title',room=0,player={x:104,y:232,face:'down'},dog={x:88,y:120},dialogQueue=[],dialogNow=null,dialogDone=null,dialogText='',dialogShown=0,dialogClock=0,clockSeen=false,forestBits=new Set(),stonesOpen=false,stoneStep=0,noticeTimer=0,last=0,anim=0,paused=false,hasMetArseniy=false,forestEvent=null,choiceOpen=false,level3={phase:0,bottles:[],hits:0,barsChecked:[],trueBar:null,dogChoice:null,announced:[],complete:false,shake:0,weightCooldown:0,weights:[{x:128,y:136,dir:-1,speed:48},{x:48,y:168,dir:1,speed:55},{x:144,y:200,dir:-1,speed:40}]},saveKey='nastya-last-pullup-v2',l3Key='nastya-level3-checkpoint-v2';
 try{const s=JSON.parse(localStorage.getItem(saveKey)||'null');if(s&&s.room<3){room=s.room;player=s.player||player;clockSeen=!!s.clockSeen;forestBits=new Set(s.forestBits||[]);stonesOpen=!!s.stonesOpen}}catch{}
 try{const s=JSON.parse(localStorage.getItem(l3Key)||'null');if(s)Object.assign(level3,s)}catch{}
 function save(){try{localStorage.setItem(saveKey,JSON.stringify({room,player,clockSeen,forestBits:[...forestBits],stonesOpen}))}catch{}}
@@ -68,6 +68,7 @@ if(room!==3){const vx=player.x-14-dog.x,vy=player.y-13-dog.y,dist=Math.hypot(vx,
 function loop(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;anim+=dt;update(dt);draw();if(noticeTimer>0){noticeTimer-=dt;if(noticeTimer<=0)el('notice').classList.remove('show')}requestAnimationFrame(loop)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();paused=true;MiniGames.setPaused(true);save()}else{paused=false;MiniGames.setPaused(false)}});canvas.addEventListener('pointerdown',e=>{if(e.target===canvas&&dialogNow)nextLine()});requestAnimationFrame(loop);
 })();
+
 
 
 
