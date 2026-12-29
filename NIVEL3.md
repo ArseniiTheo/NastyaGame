@@ -4,7 +4,7 @@ Complementa o GUIA.md (mapa L3). Ecrãs de referência em `ui/nivel3_*.png` (390
 
 ## Regras comuns
 - Joystick, E e ★ ficam visíveis (ao contrário do nível 2). Em diálogos ficam esbatidos.
-- Ordem: garrafas → pesos → barra → cão. Cada fase concluída é gravada (checkpoint).
+- Ordem: garrafas > pesos > barra > cao. O progresso existe apenas na partida atual; recomecar volta ao inicio.
 - Coordenadas (coluna, linha) a contar de 0, blocos de 16 px.
 
 ## 1. Бутылки: 0/5
@@ -20,7 +20,7 @@ Complementa o GUIA.md (mapa L3). Ecrãs de referência em `ui/nivel3_*.png` (390
 - Passar a abertura da linha 6 conclui a fase. Os pesos param.
 
 ## 3. Найди перекладину
-- `t03`. Três barras iguais nas posições `F`, `B`, `F`; a verdadeira é sorteada ao entrar na fase e gravada.
+- `t03`. Tres barras iguais nas posicoes `F`, `B`, `F`; a verdadeira e sorteada no inicio da fase e fica fixa ate a escolha.
 - E junto a uma barra testa-a.
 - 1.ª falsa: `t04`, a barra dobra-se. 2.ª falsa: `n01`, a barra estica. A falsa testada fica marcada.
 - Verdadeira: brilho dourado, segue para a fase 4.
@@ -44,7 +44,7 @@ Complementa o GUIA.md (mapa L3). Ecrãs de referência em `ui/nivel3_*.png` (390
 - Garrafas, pesos, barras e banco: desenhados no canvas. O banco e as barras têm colisão.
 
 ## Testes
-- Cada fase conclui-se só com toque e retoma no checkpoint.
+- Cada fase conclui-se durante uma partida; recomecar inicia o nivel do principio.
 - As escolhas nunca bloqueiam o jogo.
 - A barra verdadeira não muda depois de fechar e continuar.
 

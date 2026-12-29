@@ -210,7 +210,7 @@ Depois de cada passo, testar num ecrã de 390×844 e só então avançar. Enviar
 2. «Carrega os sprites de assets/sprites, anima a Настя e faz o cão segui-la.»
 3. «Converte os mapas do GUIA.md em js/maps.js, com colisões e transições.»
 4. «Coloca as conversas em js/dialogs.js, usando os mesmos ID, com retratos e escolhas.»
-5. «Implementa objetivos, inventário, checkpoints e gravação; faz o prólogo e o nível 1.»
+5. Implementa objetivos e inventario sem guardar progresso entre partidas; faz o prologo e o nivel 1.
 6. «Implementa o nível 2 e os três minijogos.»
 7. «Implementa o nível 3.»
 8. «Implementa o nível 4, o final, a festa e os créditos.»
